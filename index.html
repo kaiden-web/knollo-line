@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>놀로 라인 — 설채현 수의사가 만든 구강 · 영양 · 노령견 케어</title>
+<meta name="description" content="양치, 영양제, 나이 든 아이 돌봄까지. 설채현 수의사가 만든 놀로 라인에서 우리 아이 고민에 맞는 제품을 찾아보세요.">
+<link rel="stylesheet" href="./css/pretendard.css">
+<link rel="stylesheet" href="./css/line.css?v=11">
+<link rel="stylesheet" href="./css/care.css?v=15">
+<style>
+  .doors { display: grid; gap: 16px; padding: 0 var(--pad) clamp(64px, 8vw, 110px); grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .door { position: relative; display: flex; flex-direction: column; min-height: 460px; border-radius: 30px; background: var(--t); padding: 30px; text-decoration: none; overflow: hidden; transition: transform .6s var(--ease-out); }
+  .door:hover { transform: translateY(-6px); }
+  .door small { display: none; }
+  .door:active { transform: scale(.985); }
+  /* 휴대폰: 세 갈래가 한 화면에 들어오게 낮고 넓은 카드로 (글은 왼쪽, 제품은 오른쪽) */
+  @media (max-width: 699px) {
+    .doors { gap: 10px; }
+    .doors .door { display: grid; grid-template-columns: minmax(0, 1fr) 124px; grid-template-rows: auto auto 1fr; column-gap: 6px; min-height: 0; padding: 22px 14px 20px 22px; border-radius: 24px; }
+    .doors .door h2 { grid-column: 1; font-size: 26px; margin-top: 0; }
+    .doors .door p { grid-column: 1; font-size: 14px; line-height: 1.5; margin-top: 6px; }
+    .doors .door .go { grid-column: 1; position: static; align-self: end; width: 38px; height: 38px; margin-top: 14px; }
+    .doors .door .go svg { width: 16px; height: 16px; }
+    .doors .door .imgs { grid-column: 2; grid-row: 1 / 4; align-self: center; justify-content: center; height: 132px; margin: 0; gap: 0; }
+    .doors .door .imgs img { max-width: 52%; }
+    .doors .door .imgs img + img { margin-left: -14%; }
+    .doors .door .imgs img:nth-child(2) { position: relative; z-index: 1; }
+  }
+  /* 처음 보일 때 한 번: 카드가 차례로 올라오고, 제품이 하나씩 선다 */
+  @media (prefers-reduced-motion: no-preference) {
+    .js .door { opacity: 0; transform: translateY(28px); transition: opacity .7s var(--ease-out), transform .8s var(--ease-out); transition-delay: calc(var(--i, 0) * 110ms); }
+    .js .door.in { opacity: 1; transform: none; }
+    .js .door .imgs img { opacity: 0; transform: translateY(18px) scale(.94); transition: opacity .6s var(--ease-out), transform .8s var(--ease-out); }
+    .js .door.in .imgs img { opacity: 1; transform: none; }
+    .js .door.in .imgs img:nth-child(1) { transition-delay: calc(var(--i, 0) * 110ms + 180ms); }
+    .js .door.in .imgs img:nth-child(2) { transition-delay: calc(var(--i, 0) * 110ms + 260ms); }
+    .js .door.in .imgs img:nth-child(3) { transition-delay: calc(var(--i, 0) * 110ms + 340ms); }
+    .js .door.in:active { transform: scale(.985); transition-delay: 0s; }
+    @media (hover: hover) {
+      .js .door.in:hover { transform: translateY(-6px); transition-delay: 0s; }
+      .js .door.in:hover .imgs img { transition-delay: 0s; }
+      .js .door.in:hover .imgs img:nth-child(1) { transform: translateY(-8px) rotate(-3deg); }
+      .js .door.in:hover .imgs img:nth-child(2) { transform: translateY(-14px); }
+      .js .door.in:hover .imgs img:nth-child(3) { transform: translateY(-8px) rotate(3deg); }
+    }
+  }
+  .door h2 { font-size: clamp(32px, 3.4vw, 46px); margin-top: 10px; }
+  .door p { font-size: 16px; line-height: 1.6; color: var(--ink-70); margin-top: 10px; max-width: 30ch; }
+  .door .imgs { margin-top: auto; display: flex; align-items: flex-end; gap: 6px; height: 190px; }
+  .door .imgs img { max-height: 100%; max-width: 34%; object-fit: contain; filter: drop-shadow(0 16px 18px rgba(30, 20, 10, .16)); transition: transform .7s var(--ease-out); }
+  .door:hover .imgs img:nth-child(1) { transform: translateY(-8px) rotate(-3deg); }
+  .door:hover .imgs img:nth-child(2) { transform: translateY(-14px); }
+  .door:hover .imgs img:nth-child(3) { transform: translateY(-8px) rotate(3deg); }
+  .door .go { position: absolute; top: 26px; right: 26px; width: 46px; height: 46px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; }
+  .door .go svg { width: 18px; height: 18px; }
+  .ask { padding: 0 var(--pad) clamp(64px, 8vw, 110px); }
+  .ask h2 { font-size: clamp(26px, 2.8vw, 36px); }
+  .ask .chips { margin-top: 18px; }
+  .ask .chips a { display: inline-flex; align-items: center; min-height: 46px; padding: 0 18px; border-radius: 999px; background: #F4F4F2; font-weight: 700; font-size: 15px; text-decoration: none; transition: background-color .2s, color .2s; }
+  .ask .chips a:hover { background: var(--ink); color: #fff; }
+</style>
+</head>
+<body data-page="care">
+<header class="nav">
+  <a class="logo" href="./index.html">놀로</a>
+  <nav class="links" aria-label="제품 라인"><a href="./html/oral.html">구강</a><a href="./html/supplements.html">영양제</a><a href="./html/senior.html">노령견</a></nav>
+  <a class="store" href="https://www.knollo.store/">스토어</a>
+</header>
+<main>
+<section class="hero" data-track="hero" style="--hero:#fff">
+  <div class="hero-copy">
+    <h1 data-split>우리 아이 고민부터<br>골라 보세요</h1>
+    <p class="lead">양치가 어려운 아이, 영양제가 고민인 보호자, 나이 들어 가는 아이. 놀로 라인은 고민별로 나뉘어 있어요.</p>
+    <p class="trust"><img src="./static/images/cut-vet.webp" alt="" width="44" height="44"><span><b>설채현 수의사</b>가 만든 놀로 라인</span></p>
+  </div>
+  <div style="height:clamp(32px,4vw,48px)"></div>
+</section>
+
+<div class="doors">
+  <a class="door" href="./html/oral.html" style="--t:#FBE3C4">
+    <small>ORAL CARE</small><h2>구강 케어</h2><p>칫솔·치약부터 씹는 덴탈껌, 먹는 구강 유산균까지. 양치가 어려운 아이도 매일.</p>
+    <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+    <div class="imgs"><img src="./static/images/c-paste.webp" alt=""><img src="./static/images/cut-chew.webp" alt=""><img src="./static/images/p-plaque.webp" alt=""></div>
+  </a>
+  <a class="door" href="./html/supplements.html" style="--t:#FCE2D2">
+    <small>NUTRITION</small><h2>영양제</h2><p>종합·관절·장·안정·기관지·체중까지. 나이와 고민으로 고르는 수의사 설계 영양제.</p>
+    <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+    <div class="imgs"><img src="./static/images/c-joint.webp" alt=""><img src="./static/images/mf-cut-stick.webp" alt=""><img src="./static/images/c-calm.webp" alt=""></div>
+  </a>
+  <a class="door" href="./html/senior.html" style="--t:#E7E1F3">
+    <small>SENIOR CARE</small><h2>노령견 케어</h2><p>나이가 들면 챙길 게 달라져요. 관절, 기력, 입속, 먹기 편한 간식까지 한 번에.</p>
+    <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+    <div class="imgs"><img src="./static/images/p-energy.webp" alt=""><img src="./static/images/c-senior.webp" alt=""><img src="./static/images/c-joint.webp" alt=""></div>
+  </a>
+</div>
+
+<section class="ask" data-track="ask">
+  <h2>이런 고민으로 오셨나요?</h2>
+  <div class="chips">
+    <a href="./html/oral.html#finder">칫솔만 보면 도망가요</a>
+    <a href="./html/oral.html#finder">입냄새가 심해요</a>
+    <a href="./html/supplements.html#finder">영양제 뭘 먹여야 할지 모르겠어요</a>
+    <a href="./html/supplements.html#finder">다리를 절거나 계단을 힘들어해요</a>
+    <a href="./html/supplements.html#finder">혼자 두면 불안해해요</a>
+    <a href="./html/supplements.html#finder">설사를 자주 해요</a>
+    <a href="./html/senior.html#finder">나이 들어 기력이 없어요</a>
+  </div>
+</section>
+</main>
+<footer class="foot"><b>놀로</b><span>제품 정보는 놀로 스토어 상품 페이지에서 가져왔어요.</span><a href="https://www.knollo.store/">knollo.store</a></footer>
+<script>
+(function () {
+  var doors = document.querySelectorAll('.door');
+  if (!('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('js');
+  doors.forEach(function (d, i) { d.style.setProperty('--i', i % 3); });
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .2 });
+  doors.forEach(function (d) { io.observe(d); });
+})();
+</script>
+<script type="application/json" id="care-data">{"products":[]}</script>
+<script src="./js/links.js?v=11"></script>
+<script src="./js/track.js?v=1"></script>
+<script src="./js/care.js?v=11"></script>
+</body>
+</html>

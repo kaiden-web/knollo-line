@@ -1,0 +1,77 @@
+/* 영양제 페이지 전용: 더 잘 읽히게 (글 크기·진하기), 그리고 설득 구역(왜 바이레프 · 후기) */
+body[data-page="supplements"] { --ink-80: rgba(31, 26, 23, .8); }
+body[data-page="supplements"] .sec .lead { font-size: clamp(17px, 1.3vw, 19px); line-height: 1.65; color: var(--ink-80); max-width: 46ch; }
+body[data-page="supplements"] .hero .lead { color: var(--ink-80); }
+body[data-page="supplements"] .sec h2 { line-height: 1.18; letter-spacing: -0.04em; text-wrap: balance; }
+body[data-page="supplements"] .note { font-size: 14px; }
+body[data-page="supplements"] .m-ghead span, body[data-page="supplements"] .m-tag { color: var(--ink-80); }
+body[data-page="supplements"] .m-item p { color: var(--ink-80); font-size: 15px; }
+
+/* 왜 바이레프: 수의사 사진 + 세 가지 약속 */
+.why { display: grid; gap: clamp(28px, 4vw, 64px); align-items: center; background: #fff; }
+@media (min-width: 900px) { .why { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); } }
+.why-photo { margin: 0; position: relative; border-radius: 32px; background: #FCEADF; padding: clamp(24px, 3vw, 40px) clamp(24px, 3vw, 40px) 0; overflow: hidden; }
+.why-photo img { display: block; width: 100%; max-width: 440px; max-height: 460px; object-fit: contain; object-position: 50% 100%; margin: 0 auto; }
+.why-photo figcaption { position: absolute; left: 20px; bottom: 20px; display: grid; gap: 2px; background: #fff; border-radius: 16px; padding: 12px 16px; font-size: 14px; color: var(--ink-80); box-shadow: 0 12px 30px -16px rgba(60, 36, 10, .35); }
+.why-photo figcaption b { font-size: 16px; color: var(--ink); }
+.why-list { list-style: none; margin: 32px 0 0; padding: 0; display: grid; }
+.why-list li { display: grid; gap: 6px; padding: 20px 0; border-top: 1px solid var(--line); }
+.why-list li:last-child { border-bottom: 1px solid var(--line); }
+.why-list b { font-size: clamp(20px, 1.7vw, 24px); font-weight: 800; letter-spacing: -0.03em; }
+.why-list span { font-size: 16.5px; line-height: 1.65; color: var(--ink-80); max-width: 48ch; }
+
+/* 후기: 고민별 조합 바로 다음, 크게 읽히게 */
+.proof { background: #fff; }
+.proof .reviews { margin-top: 32px; }
+.proof .review { background: #F7F2EB; font-size: clamp(17px, 1.3vw, 19px); line-height: 1.65; padding: 28px; border-radius: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; box-shadow: 0 1px 0 rgba(31, 26, 23, .04); }
+.proof .review footer { margin-top: 0; color: var(--ink-80); }
+.proof .note a { font-weight: 700; color: var(--ink); }
+
+@media (max-width: 699px) {
+  .why-photo { border-radius: 24px; }
+  .why-photo img { max-height: 320px; }
+  .why-list { margin-top: 24px; }
+  .why-list li { padding: 16px 0; }
+  .why-list span { font-size: 15.5px; }
+  .proof .review { padding: 22px; }
+}
+
+/* 후기 v2: 자사몰 후기 수·별점 + 제품별 후기 카드 */
+.rv-top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 40px; }
+.rv-sum { display: grid; gap: 2px; text-align: right; }
+.rv-sum b { font-size: clamp(40px, 4.4vw, 64px); font-weight: 900; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+.rv-sum span { font-size: 15px; font-weight: 700; color: var(--ink-80); }
+.proof .reviews { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+@media (min-width: 1100px) { .proof .reviews { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.proof .review { background: color-mix(in srgb, var(--t) 26%, #fff); }
+.proof .review p { margin: 0; }
+.proof .review footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 14px; }
+.rv-prod { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); }
+.rv-prod i { position: relative; width: 32px; height: 32px; border-radius: 50%; background: var(--t); flex: none; }
+.rv-prod img { position: absolute; inset: 12%; width: 76%; height: 76%; object-fit: contain; }
+.rv-who { color: var(--ink-80); font-weight: 600; }
+.rv-counts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.rv-counts a { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line); text-decoration: none; font-size: 14px; transition: background-color .2s, transform .14s var(--ease-out); }
+.rv-counts a b { font-weight: 800; }
+.rv-counts a span { display: inline-flex; align-items: center; gap: 3px; color: var(--ink-80); font-variant-numeric: tabular-nums; }
+.rv-counts svg { width: 13px; height: 13px; fill: #E8894B; }
+@media (hover: hover) and (pointer: fine) { .rv-counts a:hover { background: #F7F2EB; } }
+.rv-counts a:active { transform: scale(.97); }
+@media (max-width: 699px) {
+  .rv-sum { text-align: left; }
+  .proof .reviews { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 10px; margin-left: calc(var(--pad) * -1); margin-right: calc(var(--pad) * -1); padding: 0 var(--pad) 6px; scrollbar-width: none; }
+  .proof .reviews::-webkit-scrollbar { display: none; }
+  .proof .reviews { scroll-padding-inline: var(--pad); }
+  .proof .review { flex: 0 0 82%; scroll-snap-align: start; }
+  .rv-counts { flex-wrap: nowrap; overflow-x: auto; margin-left: calc(var(--pad) * -1); margin-right: calc(var(--pad) * -1); padding: 0 var(--pad) 4px; scrollbar-width: none; }
+  .rv-counts::-webkit-scrollbar { display: none; }
+  .rv-counts a { flex: none; }
+}
+
+/* polish: 후기 숫자를 제목 안으로, 터치 영역 44px, 그림자 */
+.rv-n { font-variant-numeric: tabular-nums; }
+.rv-meta { display: flex; align-items: center; gap: 6px; margin-top: 14px; font-size: 16px; font-weight: 600; color: var(--ink-80); }
+.rv-meta svg { width: 16px; height: 16px; fill: #E8894B; flex: none; }
+.proof .review { box-shadow: 0 1px 3px rgba(31, 26, 23, .06); }
+.rv-counts a { min-height: 44px; box-sizing: border-box; }
+.rv-counts a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
