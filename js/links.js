@@ -19,7 +19,7 @@ window.KNOLLO_BUY = {
   cuttingfit: 'https://www.knollo.store/product/DQDP3ZWQGTK6',
   setSlowAging: 'https://www.knollo.store/product/EBJBR3PWUYMN',  // 멀티핏+에너지핏
   setCalmMulti: 'https://www.knollo.store/product/YKCKPWYLL4K8',  // 카밍핏+멀티핏
-  // 신제품 (1월 11일 출시: 링크가 생기면 여기에)
+  // 신제품 (1월 25일 출시: 링크가 생기면 여기에)
   omegafit: '',
   probiofit: '',
   // 간식
@@ -37,5 +37,5 @@ document.querySelectorAll('[data-buy-link]').forEach(a => {
   if (url) { a.href = url; return; }
   // 링크가 없으면: 상품 페이지로 가는 버튼은 그대로 두고, 그 밖엔 안내만
   if (a.getAttribute('href') && a.getAttribute('href') !== '#') return;
-  a.addEventListener('click', e => { e.preventDefault(); alert(/omegafit|probiofit/.test(a.dataset.buyLink) ? '1월 11일 출시 예정이에요. 출시되면 바로 살 수 있어요.' : '구매 링크를 준비하고 있어요.'); });
+  a.addEventListener('click', e => { e.preventDefault(); alert(/omegafit|probiofit/.test(a.dataset.buyLink) ? '1월 25일 출시 예정이에요. 출시되면 바로 살 수 있어요.' : '구매 링크를 준비하고 있어요.'); });
 });
