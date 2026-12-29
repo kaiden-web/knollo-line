@@ -1,7 +1,7 @@
 // 놀로 라인 페이지 측정
 // 1) 광고에서 붙어 온 utm·fbclid 같은 꼬리표를 기억해 두었다가, 스토어로 가는 링크에 그대로 붙여 준다.
 //    그래서 이 페이지를 거쳐 가도 스토어에서 "어느 광고로 왔는지"가 끊기지 않는다.
-// 2) 어떤 버튼을 눌렀는지, 어디까지 봤는지를 dataLayer(GTM)·메타 픽셀·GA에 보낸다. 셋 다 없으면 조용히 넘어간다.
+// 2) 어떤 버튼을 눌렀는지, 어디까지 봤는지를 dataLayer(GTM)에 남기고, 구매 버튼 클릭은 메타 픽셀·GA4로도 보낸다.
 // 주소 끝에 ?debug 를 붙이면 보내는 내용을 콘솔에서 볼 수 있다.
 (function () {
   const KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'gclid', 'n_media', 'n_query', 'n_rank', 'n_ad', 'n_keyword'];
@@ -13,12 +13,18 @@
   KEYS.forEach(k => { if (q.get(k)) saved[k] = q.get(k); });
   try { sessionStorage.setItem('knollo_utm', JSON.stringify(saved)); } catch (e) {}
 
+  const GA4_ID = 'G-5E79CJ5XMB'; // 스토어와 같은 GA4
+  function gtag() { window.dataLayer.push(arguments); }
+
   function track(name, data) {
     data = Object.assign({ page }, data || {});
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push(Object.assign({ event: 'knollo_' + name }, data));
-    if (typeof window.fbq === 'function') window.fbq('trackCustom', 'knollo_' + name, data);
-    if (typeof window.gtag === 'function') window.gtag('event', 'knollo_' + name, data);
+    // 구매 버튼 클릭만 메타와 GA4로 바로 보낸다 (GTM에서 같은 이벤트를 또 GA4·메타로 연결하면 두 번 잡히니 주의)
+    if (name === 'buy_click') {
+      if (typeof window.fbq === 'function') window.fbq('trackCustom', 'knollo_buy_click', data);
+      gtag('event', 'knollo_buy_click', Object.assign({ send_to: GA4_ID }, data));
+    }
     if (debug) console.log('[knollo]', name, data);
   }
   window.knolloTrack = track;
