@@ -1,0 +1,16 @@
+:root{color-scheme:light;--ink:#221c15;--out:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box}html{overscroll-behavior:none;background:#78b2ed}
+body{margin:0;height:100vh;height:100dvh;overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%;color:var(--ink);font:16px/1.5 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+::selection{background:#ffc800}button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--ink);outline-offset:3px}.st:focus-visible{outline-offset:-5px}[hidden]{display:none!important}
+.view{height:100%}.ph{position:relative;height:100%;overflow:hidden;background:#78b2ed}.ar{display:none}.ph .st{background:none}
+.wait{position:absolute;inset:0;display:grid;place-items:center;margin:0;font-size:18px;font-weight:700;animation:in 300ms 500ms both}@keyframes in{from{opacity:0}}
+.oops{height:100%;display:flex;flex-direction:column;padding:calc(44px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));background:#ffc800}
+.oops .lg{width:76px;height:auto;margin-bottom:18px}.oops h1{margin:0;font-size:clamp(27px,8.4vw,34px);line-height:1.25;font-weight:800;letter-spacing:-.035em;text-wrap:balance}.oops p{margin:12px 0 0;font-size:17px}
+.oops div{flex:1;min-height:0;margin:20px 0;display:grid;place-items:end center}.oops .dg{max-width:100%;max-height:100%;height:auto;object-fit:contain;min-height:0;filter:drop-shadow(0 10px 12px rgba(34,28,21,.22))}
+.oops .bt{flex:none;display:grid;place-items:center;width:100%;min-height:56px;border:0;border-radius:16px;background:var(--ink);color:#fff;font-size:17px;font-weight:700;text-decoration:none;transition:transform 160ms var(--out)}.oops .bt:active{transform:scale(.97)}
+.ns{position:fixed;inset:0;margin:0;display:grid;place-items:center;padding:24px;background:#ffc800;font-weight:700;text-align:center}
+@media(min-width:641px) and (min-height:501px){html{background:#f2f0e6}.view{display:flex;align-items:center;justify-content:center;gap:28px}.ph{flex:none;height:min(100dvh - 40px,860px);aspect-ratio:400/820;border-radius:34px;box-shadow:0 26px 60px rgba(70,55,25,.24)}.oops h1{font-size:32px}
+.ar{flex:none;width:56px;height:56px;padding:0;border:0;border-radius:50%;background:#fff;display:grid;place-items:center;transition:transform 160ms var(--out),opacity 200ms}.ar:active{transform:scale(.94)}.ar:disabled{opacity:.3;cursor:default}.ar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}}
+/* 휴대폰을 눕히면 세로 화면 그대로 작게 */
+@media(min-width:501px) and (max-height:500px){.ph{position:absolute;left:50%;top:50%;width:390px;height:800px;margin:-400px 0 0 -195px;transform:scale(var(--z,.45));border-radius:40px}}
+@media(prefers-reduced-motion:reduce){.wait{animation:none}.oops .bt,.ar{transition:none}}
