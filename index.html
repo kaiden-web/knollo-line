@@ -19,127 +19,154 @@ document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('set','autoConfig',false,'470319184471048'); // 버튼을 '결제 시작'으로 자동 추측하지 않게
 fbq('init','470319184471048');fbq('track','PageView');</script>
 <!-- End Meta Pixel -->
-<title>놀로 라인 — 설채현 수의사가 만든 구강 · 영양 · 노령견 케어</title>
-<meta name="description" content="양치, 영양제, 나이 든 아이 돌봄까지. 설채현 수의사가 만든 놀로 라인에서 우리 아이 고민에 맞는 제품을 찾아보세요.">
+<title>강아지 영양제 뭐 먹여야 할까 | 나이·고민별 추천, 노령견 영양제까지 — 놀로</title>
+<meta name="description" content="강아지 영양제, 뭘 먹여야 할지 모르겠다면. 종합 멀티핏, 노령견 항산화 에너지핏, 관절 조인트핏, 안정 카밍핏, 장 지아이핏, 기관지 브레스핏, 체중 관리 커팅핏, 구강 유산균 바이플라그. 10살 전과 10살 이상 노령견을 나눠, 나이와 고민, 몸무게로 우리 아이 영양제와 하루 급여량을 찾아보세요.">
+<link rel="canonical" href="https://line.knollo.store/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="강아지 영양제, 나이와 고민으로 고르세요 — 놀로">
+<meta property="og:description" content="강아지 영양제, 뭘 먹여야 할지 모르겠다면. 종합 멀티핏, 노령견 항산화 에너지핏, 관절 조인트핏, 안정 카밍핏, 장 지아이핏, 기관지 브레스핏, 체중 관리 커팅핏, 구강 유산균 바이플라그. 10살 전과 10살 이상 노령견을 나눠, 나이와 고민, 몸무게로 우리 아이 영양제와 하루 급여량을 찾아보세요.">
 <link rel="stylesheet" href="./css/pretendard.css">
-<link rel="stylesheet" href="./css/line.css?v=11">
+<link rel="stylesheet" href="./css/line.css?v=15">
 <link rel="stylesheet" href="./css/care.css?v=15">
-<style>
-  .doors { display: grid; gap: 16px; padding: 0 var(--pad) clamp(64px, 8vw, 110px); grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
-  .door { position: relative; display: flex; flex-direction: column; min-height: 460px; border-radius: 30px; background: var(--t); padding: 30px; text-decoration: none; overflow: hidden; transition: transform .6s var(--ease-out); }
-  .door:hover { transform: translateY(-6px); }
-  .door small { display: none; }
-  .door:active { transform: scale(.985); }
-  /* 휴대폰: 세 갈래가 한 화면에 들어오게 낮고 넓은 카드로 (글은 왼쪽, 제품은 오른쪽) */
-  @media (max-width: 699px) {
-    .doors { gap: 10px; }
-    .doors .door { display: grid; grid-template-columns: minmax(0, 1fr) 124px; grid-template-rows: auto auto 1fr; column-gap: 6px; min-height: 0; padding: 22px 14px 20px 22px; border-radius: 24px; }
-    .doors .door h2 { grid-column: 1; font-size: 26px; margin-top: 0; }
-    .doors .door p { grid-column: 1; font-size: 14px; line-height: 1.5; margin-top: 6px; }
-    .doors .door .go { grid-column: 1; position: static; align-self: end; width: 38px; height: 38px; margin-top: 14px; }
-    .doors .door .go svg { width: 16px; height: 16px; }
-    .doors .door .imgs { grid-column: 2; grid-row: 1 / 4; align-self: center; justify-content: center; height: 132px; margin: 0; gap: 0; }
-    .doors .door .imgs img { max-width: 52%; }
-    .doors .door .imgs img + img { margin-left: -14%; }
-    .doors .door .imgs img:nth-child(2) { position: relative; z-index: 1; }
-  }
-  /* 처음 보일 때 한 번: 카드가 차례로 올라오고, 제품이 하나씩 선다 */
-  @media (prefers-reduced-motion: no-preference) {
-    .js .door { opacity: 0; transform: translateY(28px); transition: opacity .7s var(--ease-out), transform .8s var(--ease-out); transition-delay: calc(var(--i, 0) * 110ms); }
-    .js .door.in { opacity: 1; transform: none; }
-    .js .door .imgs img { opacity: 0; transform: translateY(18px) scale(.94); transition: opacity .6s var(--ease-out), transform .8s var(--ease-out); }
-    .js .door.in .imgs img { opacity: 1; transform: none; }
-    .js .door.in .imgs img:nth-child(1) { transition-delay: calc(var(--i, 0) * 110ms + 180ms); }
-    .js .door.in .imgs img:nth-child(2) { transition-delay: calc(var(--i, 0) * 110ms + 260ms); }
-    .js .door.in .imgs img:nth-child(3) { transition-delay: calc(var(--i, 0) * 110ms + 340ms); }
-    .js .door.in:active { transform: scale(.985); transition-delay: 0s; }
-    @media (hover: hover) {
-      .js .door.in:hover { transform: translateY(-6px); transition-delay: 0s; }
-      .js .door.in:hover .imgs img { transition-delay: 0s; }
-      .js .door.in:hover .imgs img:nth-child(1) { transform: translateY(-8px) rotate(-3deg); }
-      .js .door.in:hover .imgs img:nth-child(2) { transform: translateY(-14px); }
-      .js .door.in:hover .imgs img:nth-child(3) { transform: translateY(-8px) rotate(3deg); }
-    }
-  }
-  .door h2 { font-size: clamp(32px, 3.4vw, 46px); margin-top: 10px; }
-  .door p { font-size: 16px; line-height: 1.6; color: var(--ink-70); margin-top: 10px; max-width: 30ch; }
-  .door .imgs { margin-top: auto; display: flex; align-items: flex-end; gap: 6px; height: 190px; }
-  .door .imgs img { max-height: 100%; max-width: 34%; object-fit: contain; filter: drop-shadow(0 16px 18px rgba(30, 20, 10, .16)); transition: transform .7s var(--ease-out); }
-  .door:hover .imgs img:nth-child(1) { transform: translateY(-8px) rotate(-3deg); }
-  .door:hover .imgs img:nth-child(2) { transform: translateY(-14px); }
-  .door:hover .imgs img:nth-child(3) { transform: translateY(-8px) rotate(3deg); }
-  .door .go { position: absolute; top: 26px; right: 26px; width: 46px; height: 46px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; }
-  .door .go svg { width: 18px; height: 18px; }
-  .ask { padding: 0 var(--pad) clamp(64px, 8vw, 110px); }
-  .ask h2 { font-size: clamp(26px, 2.8vw, 36px); }
-  .ask .chips { margin-top: 18px; }
-  .ask .chips a { display: inline-flex; align-items: center; min-height: 46px; padding: 0 18px; border-radius: 999px; background: #F4F4F2; font-weight: 700; font-size: 15px; text-decoration: none; transition: background-color .2s, color .2s; }
-  .ask .chips a:hover { background: var(--ink); color: #fff; }
-</style>
+<link rel="stylesheet" href="./css/lineup.css?v=5">
+<link rel="stylesheet" href="./css/supp-page.css?v=6">
+<link rel="stylesheet" href="./css/v2.css?v=15">
+<link rel="stylesheet" href="./css/one.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "몇 개월부터 먹일 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "열 제품 모두 생후 3개월부터 먹일 수 있어요. 에너지핏은 10살 이상에게 권하고, 그 전에는 멀티핏을 권해요."}}, {"@type": "Question", "name": "고양이도 먹을 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 열 제품 모두 강아지와 고양이가 함께 먹을 수 있어요."}}, {"@type": "Question", "name": "여러 개를 같이 먹여도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "함께 먹여도 괜찮아요. 성분이 겹치는 영양제가 있다면 한 번에 주는 양만 조절해 주세요. 바이플라그와 지아이핏은 10~15분 간격을 두면 좋아요."}}, {"@type": "Question", "name": "쉬는 기간을 둬야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "에너지핏·조인트핏·브레스핏·커팅핏은 쉬는 기간 없이 오래 먹여도 되는 영양보조제예요. 간·심장·신장에 만성 질환이 있다면 오래 먹이기 전에 주치의와 상담해 주세요."}}, {"@type": "Question", "name": "영양 균형이 맞춰진 사료를 먹는데 또 필요한가요?", "acceptedAnswer": {"@type": "Answer", "text": "사료를 만들 때 열에 쉽게 파괴되는 성분과 부족해지기 쉬운 성분을 넣었고, 사료와 함께 먹어도 지나치게 많이 먹지 않도록 설계했어요."}}, {"@type": "Question", "name": "멀티핏에서 비린 향이 나요.", "acceptedAnswer": {"@type": "Answer", "text": "유화된 오메가3로 비린 향을 줄였지만 오메가3 특성상 조금 날 수 있어요."}}, {"@type": "Question", "name": "에너지핏 바닥에 침전물이 보여요.", "acceptedAnswer": {"@type": "Answer", "text": "헤마토코쿠스와 소나무껍질 추출물이 뭉친 거예요. 쓰기 전에 충분히 흔들어 주세요."}}, {"@type": "Question", "name": "조인트핏은 다른 약과 같이 먹여도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "다른 보조제·약물과 함께 먹여도 괜찮아요. 만성 질환이 있다면 주치의와 상담해 주세요."}}, {"@type": "Question", "name": "카밍핏을 먹고 나른해 보여요.", "acceptedAnswer": {"@type": "Answer", "text": "편안한 상태에서 나타나는 정상 반응이에요."}}, {"@type": "Question", "name": "카밍핏 효과는 얼마나 가요?", "acceptedAnswer": {"@type": "Answer", "text": "아이마다 다르지만 하루 2번 주면 하루 종일 이어질 수 있어요. 더 안정적으로 하려면 2~3일 전부터 하루 2번 꾸준히 주세요."}}, {"@type": "Question", "name": "지아이핏은 설사를 안 해도 매일 먹여요?", "acceptedAnswer": {"@type": "Answer", "text": "장이 예민한 아이는 매일 케어용으로 줄 수 있어요. 사료를 바꾸거나 스트레스를 받을 때도 좋아요."}}, {"@type": "Question", "name": "장염일 때도 먹여도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "무른 변, 식욕 저하 같은 초기 증상엔 도움이 될 수 있지만, 심한 구토나 고열이 함께 있다면 병원에 먼저 가 주세요."}}, {"@type": "Question", "name": "브레스핏은 목구멍에 직접 뿌려야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "입 안에만 뿌려도 삼키면서 목구멍에 묻어요."}}, {"@type": "Question", "name": "다이어트 사료로 바꾸지 않아도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "네, 지금 먹는 사료 그대로 줘도 괜찮아요. 칼로리 부담이 없고 식욕·포만감 관리를 도와서 사료를 바꾸지 않아도 체중 관리에 도움이 될 수 있어요."}}, {"@type": "Question", "name": "얼마나 먹여야 달라지나요?", "acceptedAnswer": {"@type": "Answer", "text": "포만감 변화는 먹인 다음 날부터, 체중 변화는 4주 이상 꾸준히 먹였을 때 보이는 경우가 많아요."}}, {"@type": "Question", "name": "처음 먹고 변이 묽어졌어요.", "acceptedAnswer": {"@type": "Answer", "text": "새 성분에 적응하는 동안 잠깐 묽은 변이나 가스가 생길 수 있어요. 계속되면 양을 절반으로 줄였다가 천천히 늘려 주세요."}}, {"@type": "Question", "name": "매일 먹여야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "체중과 식욕 관리가 필요할 때는 매일, 몸무게를 유지하는 게 목적이면 가끔 줘도 괜찮아요."}}, {"@type": "Question", "name": "시니어 이지트릿은 쉬는 기간이 필요한가요?", "acceptedAnswer": {"@type": "Answer", "text": "영양제가 아닌 영양 보충 간식이라 쉬는 기간 없이 꾸준히 줄 수 있어요."}}, {"@type": "Question", "name": "이가 약한데 허니콤츄를 줘도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "딱딱하지 않아 먹을 수 있지만 보호자가 보는 앞에서 주세요. 칠면조 S와 야크치즈 S가 더 말랑해요."}}]}</script>
 </head>
-<body data-page="care">
+<body class="one" data-page="supplements" data-age="adult">
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PSR7JHC" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <header class="nav">
   <a class="logo" href="./index.html">놀로</a>
-  <nav class="links" aria-label="제품 라인"><a href="./html/oral.html">구강</a><a href="./html/supplements.html">영양제</a><a href="./html/senior.html">노령견</a></nav>
+  <div class="age-sw" role="group" aria-label="우리 아이 나이"><button type="button" data-set-age="adult" aria-pressed="true">10살 전</button><button type="button" data-set-age="senior" aria-pressed="false">10살 이상</button></div>
   <a class="store" href="https://www.knollo.store/">스토어</a>
 </header>
-<main>
-<section class="hero" data-track="hero" style="--hero:#fff">
+<div class="offer" id="offer" hidden></div>
+<section class="hero" data-track="hero" style="--hero:#FCEADF;--accent:#E8894B">
   <div class="hero-copy">
-    <h1 data-split>우리 아이 고민부터<br>골라 보세요</h1>
-    <p class="lead">양치가 어려운 아이, 영양제가 고민인 보호자, 나이 들어 가는 아이. 놀로 라인은 고민별로 나뉘어 있어요.</p>
-    <p class="trust"><img src="./static/images/cut-vet.webp" alt="" width="44" height="44"><span><b>설채현 수의사</b>가 만든 놀로 라인</span></p>
+    <h1 data-split>영양제는 많이 말고,<br>필요한 것만</h1>
+    <p class="lead">나이를 고르면 우리 아이에게 맞는 고민과 영양제만 보여 드려요. 하루 양은 30초 체크에서 알려 드려요.</p>
+    <div class="cta hero-age" role="group" aria-label="우리 아이 나이"><button type="button" data-set-age="adult" data-go="#worries" aria-pressed="true"><span><b>10살 전</b><small>3개월부터</small></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button><button type="button" data-set-age="senior" data-go="#worries" aria-pressed="false"><span><b>10살 이상</b><small>노령견</small></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button></div>
+    <p class="trust"><img src="./static/images/cut-vet.webp" alt="" width="44" height="44"><span><b>설채현 수의사</b>가 고민별로 설계 · 강아지·고양이 생후 3개월부터</span></p>
   </div>
-  <div style="height:clamp(32px,4vw,48px)"></div>
+  <div class="belt" aria-label="놀로 영양제 제품"><div class="belt-track" id="belt-track"></div></div>
 </section>
-
-<div class="doors">
-  <a class="door" href="./html/oral.html" style="--t:#FBE3C4">
-    <small>ORAL CARE</small><h2>구강 케어</h2><p>칫솔·치약부터 씹는 덴탈껌, 먹는 구강 유산균까지. 양치가 어려운 아이도 매일.</p>
-    <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
-    <div class="imgs"><img src="./static/images/c-paste.webp" alt=""><img src="./static/images/cut-chew.webp" alt=""><img src="./static/images/p-plaque.webp" alt=""></div>
-  </a>
-  <a class="door" href="./html/supplements.html" style="--t:#FCE2D2">
-    <small>NUTRITION</small><h2>영양제</h2><p>종합·관절·장·안정·기관지·체중까지. 나이와 고민으로 고르는 수의사 설계 영양제.</p>
-    <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
-    <div class="imgs"><img src="./static/images/c-joint.webp" alt=""><img src="./static/images/mf-cut-stick.webp" alt=""><img src="./static/images/c-calm.webp" alt=""></div>
-  </a>
-  <a class="door" href="./html/senior.html" style="--t:#E7E1F3">
-    <small>SENIOR CARE</small><h2>노령견 케어</h2><p>나이가 들면 챙길 게 달라져요. 관절, 기력, 입속, 먹기 편한 간식까지 한 번에.</p>
-    <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
-    <div class="imgs"><img src="./static/images/p-energy.webp" alt=""><img src="./static/images/c-senior.webp" alt=""><img src="./static/images/c-joint.webp" alt=""></div>
-  </a>
+<nav class="jump" aria-label="이 페이지 구역"><a href="#worries">고민별</a><a href="#finder">30초 체크</a><a href="#reviews">후기</a><a href="#lineup">조합표</a><a href="#why">수의사 설계</a><a href="#faq">질문</a></nav>
+<main>
+<div class="tband" aria-label="놀로 영양제 한 줄 소개">
+  <span><b>설채현 수의사</b>고민별로 설계</span>
+  <a href="#reviews"><b>후기 1,690개</b>별점 4.8~4.9</a>
+  <span><b>10가지</b>고민 하나에 영양제 하나</span>
+  <span><b>생후 3개월부터</b>강아지·고양이 함께</span>
 </div>
-
-<section class="ask" data-track="ask">
-  <h2>이런 고민으로 오셨나요?</h2>
-  <div class="chips">
-    <a href="./html/oral.html#finder">칫솔만 보면 도망가요</a>
-    <a href="./html/oral.html#finder">입냄새가 심해요</a>
-    <a href="./html/supplements.html#finder">영양제 뭘 먹여야 할지 모르겠어요</a>
-    <a href="./html/supplements.html#finder">다리를 절거나 계단을 힘들어해요</a>
-    <a href="./html/supplements.html#finder">혼자 두면 불안해해요</a>
-    <a href="./html/supplements.html#finder">설사를 자주 해요</a>
-    <a href="./html/senior.html#finder">나이 들어 기력이 없어요</a>
+<section class="sec ctile" id="worries" aria-labelledby="ct" data-track="tiles">
+  <h2 id="ct" data-age-text data-adult="어떤 고민이 있나요?" data-senior="어떤 변화가 보이기 시작했나요?">어떤 고민이 있나요?</h2>
+  <p class="lead">하나를 누르면 바로 아래에 맞는 제품의 특장점과 실제 후기가 펼쳐져요.</p>
+  <div class="ct-grid" id="ct-grid"></div>
+</section>
+<section class="sec finder" id="finder" aria-labelledby="fd" data-track="finder">
+  <div class="finder-head">
+    <h2 id="fd">하루 양이 궁금하다면,<br>30초 체크</h2>
+    <p class="lead">나이, 고민, 몸무게에 답하면 먹일 조합과 하루 양을 보여 드려요. 기준은 놀로 스토어 상품 페이지 안내예요.</p>
   </div>
+  <div class="finder-body">
+  <form class="quiz" id="quiz" onsubmit="return false">
+    <fieldset>
+      <legend><span>1</span> 나이가 어떻게 되나요?</legend>
+      <div class="chips">
+        <label><input type="radio" name="a" value="baby"><span>3개월 미만</span></label>
+        <label><input type="radio" name="a" value="adult"><span>10살 전</span></label>
+        <label><input type="radio" name="a" value="senior"><span>10살 이상</span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend><span>2</span> 신경 쓰이는 걸 모두 골라 주세요</legend>
+      <p class="c-hint" id="c-hint" aria-live="polite">여러 개 골라도 돼요 (3개까지)</p>
+      <div class="chips tiles">
+        <label><input type="checkbox" name="c" value="none"><span>골고루 · 기력</span></label>
+        <label><input type="checkbox" name="c" value="eye"><span>눈물 · 눈</span></label>
+        <label><input type="checkbox" name="c" value="skin"><span>피부 · 털</span></label>
+        <label><input type="checkbox" name="c" value="joint"><span>관절 · 걸음</span></label>
+        <label><input type="checkbox" name="c" value="oral"><span>입냄새</span></label>
+        <label><input type="checkbox" name="c" value="breath"><span>기침 · 숨소리</span></label>
+        <label><input type="checkbox" name="c" value="calm"><span>불안 · 밤잠</span></label>
+        <label><input type="checkbox" name="c" value="weight"><span>체중</span></label>
+        <label><input type="checkbox" name="c" value="daily"><span>구강 · 장 매일</span></label>
+        <label><input type="checkbox" name="c" value="gi"><span>갑작스런 설사</span></label>
+        <label><input type="checkbox" name="c" value="gilong"><span>오랜 장 고민</span></label>
+        <label data-only="senior" hidden><input type="checkbox" name="c" value="treat"><span>영양제를 안 먹어요</span></label>
+        <label data-only="senior" hidden><input type="checkbox" name="c" value="teeth"><span>약해진 이</span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend><span>3</span> 몸무게는 몇 kg인가요?</legend>
+      <div class="kg-wrap">
+        <div class="kg"><button type="button" class="kg-step" data-step="-0.5" aria-label="0.5kg 빼기"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/></svg></button><input type="number" name="w" id="kg" inputmode="decimal" min="0.5" max="80" step="0.1" placeholder="6.5" aria-label="몸무게 (kg)"><span>kg</span><button type="button" class="kg-step" data-step="0.5" aria-label="0.5kg 더하기"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></button></div>
+        <div class="kg-quick"><span>정확히 몰라도 괜찮아요</span><button type="button" data-kg="4">소형 · 약 4kg</button><button type="button" data-kg="10">중형 · 약 10kg</button><button type="button" data-kg="20">대형 · 약 20kg</button></div>
+      </div>
+    </fieldset>
+  </form>
+  <div class="result" id="result" aria-live="polite">
+    <div class="result-empty" id="result-empty">
+      <div class="re-stack" id="re-stack" aria-hidden="true"></div>
+      <b>질문에 답하면 바로 여기에 추천이 나와요</b>
+      <p class="re-prog"><span id="re-count">0</span> / <span id="re-total">3</span> 답했어요</p>
+    </div>
+    <div class="result-card mr" id="result-card" hidden></div>
+    </div>
+  </div>
+</section>
+<section class="sec proof" id="reviews" aria-labelledby="rv" data-track="reviews">
+  <h2 id="rv">먼저 먹여 본 보호자들의<br>후기 <span class="rv-n">1,690개</span></h2>
+  <p class="rv-meta"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6l1.9 4 4.4.5-3.3 3 .9 4.3L8 11.2l-3.9 2.2.9-4.3-3.3-3 4.4-.5z"/></svg>별점 4.8~4.9 · 놀로 스토어 영양제 8종 후기</p>
+  <div class="reviews"><blockquote data-for="adult" class="review" style="--t:#F9C9A6"><p>“이것저것 사서 급여 하다가 이거 하나로 정착 했습니다.”</p><footer><span class="rv-prod"><i><img src="./static/images/mf-cut-stick.webp" alt=""></i><b>멀티핏</b></span><span class="rv-who">변**님</span></footer></blockquote><blockquote data-for="senior" class="review" style="--t:#F9C9A6"><p>“15살 까다로운 아이를 돌보고 있는데 기호성이 좋은지 잘 먹어서 좋아요! 재구매할 의사 100%!”</p><footer><span class="rv-prod"><i><img src="./static/images/mf-cut-stick.webp" alt=""></i><b>멀티핏</b></span><span class="rv-who">rlar****님</span></footer></blockquote><blockquote class="review" style="--t:#F8D9A8"><p>“12살 노령견 위해 구매했어요! 기분 탓인지 이거 먹은 날에는 활력도 좋아지고 밤에도 잘 자는 것 같아요.”</p><footer><span class="rv-prod"><i><img src="./static/images/p-energy.webp" alt=""></i><b>에너지핏</b></span><span class="rv-who">코**님</span></footer></blockquote><blockquote class="review" style="--t:#BFDDF3"><p>“구강, 장 유산균이 하나의 캡슐로 딱 되어 있어서 고민할 거 없이 바로 구매했습니다!!”</p><footer><span class="rv-prod"><i><img src="./static/images/p-plaque.webp" alt=""></i><b>바이플라그</b></span><span class="rv-who">김**님</span></footer></blockquote><blockquote class="review" style="--t:#FBE6A6"><p>“뒤쪽다리 둘다 수술해서 관리차원으로 열심히 복용하고 있습니다”</p><footer><span class="rv-prod"><i><img src="./static/images/c-joint.webp" alt=""></i><b>조인트핏</b></span><span class="rv-who">채**님</span></footer></blockquote><blockquote class="review" style="--t:#E3DAF4"><p>“계속 먹이고 있어요. 사료에 떨어뜨려 주기에 좋아요”</p><footer><span class="rv-prod"><i><img src="./static/images/c-calm.webp" alt=""></i><b>카밍핏</b></span><span class="rv-who">김**님</span></footer></blockquote><blockquote class="review" style="--t:#F7C6B6"><p>“병원에서도 체중관리가 필요해보인다 해서 급하게 이것저것 알아보다 구매했어요 사료에 뿌려줬는데 잘 먹네요”</p><footer><span class="rv-prod"><i><img src="./static/images/p-cutting.webp" alt=""></i><b>커팅핏</b></span><span class="rv-who">밤**님</span></footer></blockquote><blockquote class="review" style="--t:#DDEDC8"><p>“장이 예민할 때 급여하기 좋아요. 기호성도 괜찮네요.”</p><footer><span class="rv-prod"><i><img src="./static/images/c-gi.webp" alt=""></i><b>지아이핏</b></span><span class="rv-who">젤**님</span></footer></blockquote><blockquote class="review" style="--t:#C9E3F4"><p>“계속 써봐야 알겠지만 거부감 없이 잘 쓰고 있어요”</p><footer><span class="rv-prod"><i><img src="./static/images/p-breath.webp" alt=""></i><b>브레스핏</b></span><span class="rv-who">모**님</span></footer></blockquote></div>
+  <div class="rv-counts" aria-label="제품별 후기 보러 가기"><a href="#" data-buy-link="multifit" data-pos="reviews-count"><b>멀티핏</b><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6l1.9 4 4.4.5-3.3 3 .9 4.3L8 11.2l-3.9 2.2.9-4.3-3.3-3 4.4-.5z"/></svg>4.9 · 후기 406개</span></a><a href="#" data-buy-link="byplaque" data-pos="reviews-count"><b>바이플라그</b><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6l1.9 4 4.4.5-3.3 3 .9 4.3L8 11.2l-3.9 2.2.9-4.3-3.3-3 4.4-.5z"/></svg>4.9 · 후기 690개</span></a><a href="#" data-buy-link="calmfit" data-pos="reviews-count"><b>카밍핏</b><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6l1.9 4 4.4.5-3.3 3 .9 4.3L8 11.2l-3.9 2.2.9-4.3-3.3-3 4.4-.5z"/></svg>4.8 · 후기 146개</span></a><a href="#" data-buy-link="jointfit" data-pos="reviews-count"><b>조인트핏</b><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6l1.9 4 4.4.5-3.3 3 .9 4.3L8 11.2l-3.9 2.2.9-4.3-3.3-3 4.4-.5z"/></svg>4.9 · 후기 145개</span></a><a href="#" data-buy-link="gifit" data-pos="reviews-count"><b>지아이핏</b><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6l1.9 4 4.4.5-3.3 3 .9 4.3L8 11.2l-3.9 2.2.9-4.3-3.3-3 4.4-.5z"/></svg>4.9 · 후기 95개</span></a><a href="#" data-buy-link="breathfit" data-pos="reviews-count"><b>브레스핏</b><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6l1.9 4 4.4.5-3.3 3 .9 4.3L8 11.2l-3.9 2.2.9-4.3-3.3-3 4.4-.5z"/></svg>4.8 · 후기 83개</span></a><a href="#" data-buy-link="energyfit" data-pos="reviews-count"><b>에너지핏</b><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6l1.9 4 4.4.5-3.3 3 .9 4.3L8 11.2l-3.9 2.2.9-4.3-3.3-3 4.4-.5z"/></svg>4.9 · 후기 66개</span></a><a href="#" data-buy-link="cuttingfit" data-pos="reviews-count"><b>커팅핏</b><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6l1.9 4 4.4.5-3.3 3 .9 4.3L8 11.2l-3.9 2.2.9-4.3-3.3-3 4.4-.5z"/></svg>4.9 · 후기 59개</span></a></div>
+  <p class="note">놀로 스토어 상품 페이지에 공개된 후기와 별점이에요(2026년 12월 10일 기준). 후기는 보호자 개인의 경험이라 아이마다 다를 수 있어요.</p>
+</section>
+<section class="sec pguide" id="lineup" aria-labelledby="lu" data-track="lineup">
+  <div class="pg-top"><div><p class="pg-kick">고민별 영양제 안내</p><h2 id="lu" data-age-text data-adult="10살 전 아이는 이렇게 챙겨요" data-senior="10살 이상 아이는 이렇게 챙겨요">10살 전 아이는 이렇게 챙겨요</h2></div><a class="g-all" href="./html/compare.html">열 가지 한눈에 비교하기 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+  <div class="pg-table fold" id="pg-table"></div>
+  <button type="button" class="pg-more" onclick="this.previousElementSibling.classList.remove('fold')">다른 고민도 모두 보기</button>
+  <p class="pg-note">제품을 누르면 구매 페이지로 가요. 출시 전 제품은 1월 25일부터 살 수 있어요.</p>
+</section>
+<section class="sec why" id="why" aria-labelledby="wy" data-track="why">
+  <figure class="why-photo"><img src="./static/images/mf-cut-vetbox.webp" alt="멀티핏 상자를 든 설채현 수의사" loading="lazy"><figcaption><b>설채현 수의사</b>바이레프 영양제를 설계했어요</figcaption></figure>
+  <div class="why-copy">
+    <h2 id="wy">영양제가 늘수록<br>고민도 늘었다면</h2>
+    <p class="lead">여러 영양제를 따로 먹이면 양이 많고 성분이 겹쳐요. 바이레프는 그 고민에서 시작했어요.</p>
+    <ol class="why-list">
+      <li><b>고민 하나에 영양제 하나</b><span>고민마다 꼭 필요한 성분만 담아 열 가지로 나눴어요. 필요한 것만 골라 먹이면 돼요.</span></li>
+      <li><b>사료와 함께 먹어도 넘치지 않게</b><span>사료를 만들 때 열에 쉽게 파괴되는 성분과 부족해지기 쉬운 성분을 넣었고, 함께 먹어도 지나치게 많이 먹지 않도록 설계했어요.</span></li>
+      <li><b>10살이 넘으면 항산화를 더해요</b><span>10살 전에는 몸이 스스로 항산화 물질을 만들어요. 그래서 에너지핏은 10살 이상에게 권해요.</span></li>
+    </ol>
+  </div>
+</section>
+<section class="sec faq" id="faq" aria-labelledby="fq" data-track="faq">
+  <h2 id="fq">자주 묻는 질문</h2>
+  <div class="faq-one"><div><details><summary>몇 개월부터 먹일 수 있나요?</summary><p>열 제품 모두 생후 3개월부터 먹일 수 있어요. 에너지핏은 10살 이상에게 권하고, 그 전에는 멀티핏을 권해요.</p></details><details><summary>고양이도 먹을 수 있나요?</summary><p>네. 열 제품 모두 강아지와 고양이가 함께 먹을 수 있어요.</p></details><details><summary>여러 개를 같이 먹여도 되나요?</summary><p>함께 먹여도 괜찮아요. 성분이 겹치는 영양제가 있다면 한 번에 주는 양만 조절해 주세요. 바이플라그와 지아이핏은 10~15분 간격을 두면 좋아요.</p></details><details><summary>쉬는 기간을 둬야 하나요?</summary><p>에너지핏·조인트핏·브레스핏·커팅핏은 쉬는 기간 없이 오래 먹여도 되는 영양보조제예요. 간·심장·신장에 만성 질환이 있다면 오래 먹이기 전에 주치의와 상담해 주세요.</p></details><h3>제품별 질문</h3><details><summary>멀티핏에서 비린 향이 나요.</summary><p>유화된 오메가3로 비린 향을 줄였지만 오메가3 특성상 조금 날 수 있어요.</p></details><details><summary>에너지핏 바닥에 침전물이 보여요.</summary><p>헤마토코쿠스와 소나무껍질 추출물이 뭉친 거예요. 쓰기 전에 충분히 흔들어 주세요.</p></details><details><summary>시니어 이지트릿은 쉬는 기간이 필요한가요?</summary><p>영양제가 아닌 영양 보충 간식이라 쉬는 기간 없이 꾸준히 줄 수 있어요.</p></details><details><summary>이가 약한데 허니콤츄를 줘도 되나요?</summary><p>딱딱하지 않아 먹을 수 있지만 보호자가 보는 앞에서 주세요. 칠면조 S와 야크치즈 S가 더 말랑해요.</p></details></div></div>
+  <p class="note">제품별 질문(쉬는 기간, 다른 약과 함께, 효과가 보이는 시기)은 <a href="./html/compare.html#faq">한눈에 비교</a> 페이지에 모아 두었어요.</p>
+</section>
+<section class="sec final" id="final" aria-labelledby="fn" data-track="final">
+  <h2 id="fn">무엇부터 시작할지 고민된다면</h2>
+  <div data-for="adult" class="final-grid"><a class="final-card" href="#" data-buy-link="multifit" data-pos="final" style="--bg:#F9C9A6"><img src="./static/images/mf-cut-stick.webp" alt="" loading="lazy"><span><b>멀티핏</b>무엇을 먹일지 모르겠다면 기본부터. 하루 한 포.</span><em>구매하기</em></a><a class="final-card" href="#" data-buy-link="setSlowAging" data-pos="final" style="--bg:#F8D9A8"><img src="./static/images/p-energy.webp" alt="" loading="lazy"><span><b>슬로우 에이징 세트</b>10살이 넘었다면. 멀티핏 + 에너지핏.</span><em>구매하기</em></a></div>
+  <div data-for="senior" class="final-grid"><a class="final-card" href="#" data-buy-link="setSlowAging" data-pos="final" style="--bg:#F8D9A8"><img src="./static/images/p-energy.webp" alt="" loading="lazy"><span><b>슬로우 에이징 세트</b>나이 든 아이의 기본. 멀티핏 + 에너지핏.</span><em>구매하기</em></a><a class="final-card" href="#" data-buy-link="seniorTreat" data-pos="final" style="--bg:#E7E1F3"><img src="./static/images/c-senior.webp" alt="" loading="lazy"><span><b>시니어 이지트릿</b>영양제를 잘 안 먹는다면, 간식으로 먼저.</span><em>구매하기</em></a></div>
 </section>
 </main>
-<footer class="foot"><b>놀로</b><span>제품 정보는 놀로 스토어 상품 페이지에서 가져왔어요.</span><a href="https://www.knollo.store/">knollo.store</a></footer>
-<script>
-(function () {
-  var doors = document.querySelectorAll('.door');
-  if (!('IntersectionObserver' in window)) return;
-  document.documentElement.classList.add('js');
-  doors.forEach(function (d, i) { d.style.setProperty('--i', i % 3); });
-  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .2 });
-  doors.forEach(function (d) { io.observe(d); });
-})();
-</script>
-<script type="application/json" id="care-data">{"products":[]}</script>
-<script src="./js/links.js?v=11"></script>
+<dialog class="detail" id="detail" aria-label="제품 자세히 보기"></dialog>
+<div class="sticky" id="sticky" aria-hidden="true">
+  <span class="s-name" id="s-name"></span>
+  <a class="buy" id="s-buy" href="#" data-pos="sticky" tabindex="-1">구매하기</a>
+</div>
+<footer class="foot"><b>놀로</b><span>사진과 제품 정보는 놀로 스토어 상품 페이지에서 가져왔어요. 가격과 혜택은 스토어에서 확인해 주세요.</span><a href="https://www.knollo.store/">knollo.store</a></footer>
+<script type="application/json" id="care-data">{"products": [{"key": "multifit", "name": "멀티핏", "role": "종합 · 가루 스틱", "tint": "#F9C9A6", "img": "./static/images/mf-cut-stick.webp", "alt": "멀티핏 스틱", "one": "영양제 세 통 대신, 하루 한 포.", "desc": "오메가3·핵산·항산화 성분을 1g 한 포에 담은 종합영양제예요. 단백질을 넣지 않아 알러지가 있는 아이, 인·칼슘이 걱정인 아이도 먹을 수 있어요.", "facts": ["1g × 30포", "생후 3개월부터", "강아지·고양이"], "points": ["사료를 만들 때 열에 파괴되기 쉬운 성분과 부족해지기 쉬운 성분을 넣었어요.", "유화된 오메가3를 써서 비린 향을 줄였어요."], "how": ["5kg 미만 1포 이내, 5~10kg 1포, 11kg 이상 1~2포.", "사료에 뿌리거나 물·펫밀크·습식 사료에 섞어 주세요.", "처음엔 1/3포부터 천천히 늘려 주세요."], "buy": "multifit"}, {"key": "energyfit", "name": "에너지핏", "role": "노령 항산화 · 액상", "tint": "#F8D9A8", "img": "./static/images/p-energy.webp", "alt": "에너지핏 병과 상자", "one": "10살이 넘은 아이를 위한 항산화.", "desc": "노령견 항산화에 집중해 설계한 액상 영양제예요. 소나무껍질·밀크씨슬·헤마토코쿠스 추출물과 타우린을 담았어요.", "facts": ["26ml 액상", "10살 이상 추천", "쉬는 기간 없이"], "points": ["10살 전에는 몸이 스스로 항산화 물질을 만들어서, 그 전엔 멀티핏을 권해요.", "바닥에 가라앉은 건 원료가 뭉친 거예요. 흔들어 주세요."], "how": ["몸무게에 맞춰 아침·저녁 6~20방울씩.", "하루 한 번만 준다면 오전에 주세요.", "직사광선을 피해 상온이나 냉장 보관해 주세요."], "buy": "energyfit"}, {"key": "omegafit", "name": "오메가핏", "role": "피모 · 1월 25일 출시", "tint": "#FBDCC6", "img": "./static/images/p-omega.webp", "alt": "오메가핏 펌프 병과 상자", "one": "생선 대신 미세조류에서 온 오메가3.", "desc": "바다 미세조류에서 얻은 오메가3 오일(Veramaris® Pets)을 담은 액상 영양제예요. 비린내 걱정 없이 사료 위에 펌프로 뿌려 줘요.", "facts": ["20ml 진공 펌프", "생후 3개월부터", "강아지·고양이"], "points": ["피부를 자주 긁고 털이 푸석한 아이에게 멀티핏과 함께 권해요.", "나이 든 아이의 관절 케어엔 조인트핏과 함께 챙겨요.", "공기가 들어가지 않는 진공 펌프와 비타민 E로 산패를 줄였어요."], "how": ["4kg 미만 하루 2~3펌프, 4~8kg 3~4펌프, 8~12kg 4~5펌프.", "건사료·습식 사료 위에 뿌려 섞어 주세요.", "처음엔 적은 양부터 시작해 주세요."], "buy": "omegafit", "buyLabel": "1월 25일 출시 예정"}, {"key": "jointfit", "name": "조인트핏", "role": "관절 · 캡슐", "tint": "#FBE6A6", "img": "./static/images/c-joint.webp", "alt": "조인트핏 상자와 병", "one": "만들고, 지키고, 편하게. 단계별 관절 케어.", "desc": "관절 구조 형성을 돕는 난각막 추출분말, 구조 유지를 돕는 DL-메치오닌, 관절 속 만성 염증 완화를 돕는 복합버섯 추출분말을 담았어요.", "facts": ["30캡슐", "생후 3개월부터", "강아지·고양이"], "points": ["초기 예방부터 회복기까지 관절 단계에 맞춰 설계했어요.", "캡슐째, 또는 열어서 사료·간식에 뿌려 줄 수 있어요."], "how": ["8kg 이하는 처음 3~6주 하루 2캡슐, 이후 1캡슐.", "8~20kg은 하루 2캡슐, 20kg 이상은 10kg마다 1캡슐씩 더.", "만성 질환이 있다면 오래 먹이기 전에 주치의와 상담해 주세요."], "buy": "jointfit"}, {"key": "calmfit", "name": "카밍핏", "role": "안정 · 액상", "tint": "#E3DAF4", "img": "./static/images/c-calm.webp", "alt": "카밍핏 병", "one": "혼자 있는 시간, 낯선 날을 편안하게.", "desc": "L-테아닌·L-트립토판·포스파티딜세린을 담은 액상 안정 영양제예요. 분리불안, 낯선 소리, 차 타기, 밤잠이 어려운 아이에게 권해요.", "facts": ["30ml 액상", "실온 보관", "강아지·고양이"], "points": ["미용·여행·호텔링 같은 날엔 2~3시간 전에 주세요.", "늘 불안한 환경이라면 아침·저녁 꾸준히 주세요.", "약 처방이 필요한 심한 불안은 수의사 처방과 함께 써 주세요."], "how": ["8kg 미만 7~10방울, 9~15kg 12~15방울, 15kg 이상 18~20방울을 아침·저녁.", "먹고 나서 나른해 보이는 건 편안할 때 나오는 반응이에요.", "노즐은 닦아서 보관해 주세요."], "buy": "calmfit"}, {"key": "gifit", "name": "지아이핏", "role": "장 · 캡슐", "tint": "#DDEDC8", "img": "./static/images/c-gi.webp", "alt": "지아이핏 상자와 병", "one": "급할 땐 상비용, 예민한 장엔 매일.", "desc": "사카로마이세스 보울라디 효모균과 효모추출물, L-트립토판을 담은 장 케어 캡슐이에요. 항생제와 함께 먹일 수 있게 설계했어요.", "facts": ["10캡슐 · 5일분", "실온 보관", "강아지·고양이"], "points": ["무른 변·설사가 잦은 아이, 생식·화식을 먹는 아이에게 권해요.", "바이플라그 유산균과는 10~15분 간격을 두면 좋아요.", "심한 구토나 고열이 있으면 먼저 병원에 가 주세요."], "how": ["10kg 이하는 증상이 있을 때 하루 2캡슐, 괜찮아지면 1캡슐.", "10kg 넘으면 하루 2캡슐, 20kg 이상은 10kg마다 1캡슐씩 더.", "위가 예민하면 식후에 주세요."], "buy": "gifit"}, {"key": "probiofit", "name": "프로바이오핏", "role": "장 유산균 · 1월 25일 출시", "tint": "#CFE6F7", "img": "./static/images/p-probio.webp", "alt": "프로바이오핏 드롭 병과 상자", "one": "냉장고 없이 두는 액상 유산균.", "desc": "열처리 유산균 사균체를 1ml에 400억 이상 담은 액상 유산균이에요. 실온에 두고, 사료 위에 방울로 떨어뜨려 주면 돼요.", "facts": ["20ml 드롭", "실온 보관", "강아지·고양이"], "points": ["장 건강을 매일 챙기고 싶다면 하루 한 번.", "오랜 장 고민엔 지아이핏과 함께 권해요.", "입냄새가 먼저 신경 쓰이면 바이플라그 프로바이오 캡슐을 골라 주세요."], "how": ["4kg 미만 하루 10방울, 4~8kg 15방울, 8~12kg 20방울.", "사료나 간식 위에 떨어뜨려 주세요.", "용기 끝이 입이나 사료에 직접 닿지 않게 해 주세요."], "buy": "probiofit", "buyLabel": "1월 25일 출시 예정"}, {"key": "breathfit", "name": "브레스핏", "role": "기관지 · 스프레이", "tint": "#C9E3F4", "img": "./static/images/p-breath.webp", "alt": "브레스핏 상자와 스프레이", "one": "입에 칙, 뿌리는 기관지 영양제.", "desc": "그린프로폴리스·하이드로코큐텐·도라지추출물·감초추출물을 담은 액상형이에요. 입 안에 직접 뿌려 줘요.", "facts": ["30ml", "몸무게 무관", "강아지·고양이"], "points": ["입 안에만 뿌려도 삼키면서 목에 묻어요.", "한 병으로 1~2개월 정도 써요."], "how": ["한 번에 4~6펌프, 하루 3~5번.", "어렵다면 코에 묻히거나 사료에 뿌려도 돼요.", "개봉 후 6개월 안에 써 주세요."], "buy": "breathfit"}, {"key": "cuttingfit", "name": "커팅핏", "role": "체중 관리 · 가루 스틱", "tint": "#F7C6B6", "img": "./static/images/p-cutting.webp", "alt": "커팅핏 상자와 스틱", "one": "사료는 그대로, 식사 때 한 포.", "desc": "알파사이클로덱스트린·L-카르니틴·L-라이신을 담은 체중 관리 영양제예요. 지금 먹는 사료에 섞어 주면 돼요.", "facts": ["2.4g × 60포", "사료 교체 없이", "강아지·고양이"], "points": ["중성화 후 살이 찐 아이, 실내 생활이 많아 활동량이 적은 아이, 식탐·간식 집착이 심한 아이에게 권해요.", "칼로리 부담 없이 식욕·포만감 관리를 도와요.", "한 달에 체중의 5~8% 안팎으로 줄어드는 게 자연스러운 속도예요."], "how": ["8kg 이하 식사 때 1포, 8~15kg 1.5포, 15~25kg 2포.", "처음엔 절반부터 시작해 천천히 늘려 주세요.", "처음 며칠은 묽은 변·가스가 생길 수 있어요. 대부분 2~3일 안에 적응해요."], "buy": "cuttingfit"}, {"key": "byplaque", "name": "바이플라그 프로바이오 캡슐", "role": "구강·장 유산균 · 캡슐", "tint": "#BFDDF3", "img": "./static/images/p-plaque.webp", "alt": "바이플라그 프로바이오 캡슐 상자", "one": "하루 한 알, 입속부터 장까지.", "desc": "특허받은 구강 유산균과 장 유산균을 함께 담은 캡슐이에요. 입안에 직접 작용해 몸무게와 상관없이 하루 한 알이에요.", "facts": ["하루 한 알", "강아지·고양이", "장 유산균 함께"], "points": ["다른 장 유산균을 따로 챙기지 않아도 돼요.", "치약과는 2~3시간 간격, 지아이핏과는 10~15분 간격을 두세요."], "how": ["캡슐째 주거나 쪼개서 사료에 뿌려 주세요.", "처음 먹고 변이 묽어지면 반 알부터 시작하세요."], "buy": "byplaque"}, {"key": "seniorTreat", "name": "시니어 이지트릿", "role": "노령 영양 간식", "tint": "#E7E1F3", "img": "./static/images/c-senior.webp", "alt": "시니어 이지트릿 파우치와 간식", "one": "영양제 대신 간식으로, 부드러운 한입.", "desc": "프로폴리스·후코이단·포스파티딜세린·MCT 오일을 칠면조 고기에 담은 노령견 영양 간식이에요. 1cm 한입 크기 소프트 저키예요.", "facts": ["30g · 평균 42개", "칠면조 · 소프트", "HACCP 인증 시설"], "how": ["5kg 미만 하루 16개, 5~7kg 24개, 7kg 이상 32개까지.", "개봉 후에는 냉장 보관하고, 냉기를 뺀 뒤 주세요."], "buy": "seniorTreat"}, {"key": "honeycomb", "name": "허니콤츄 SOFT", "role": "말랑한 덴탈껌", "tint": "#F6C48C", "img": "./static/images/cut-chew.webp", "alt": "허니콤츄 덴탈껌", "one": "이가 약해져도 씹을 수 있는 말랑한 덴탈껌.", "desc": "칠면조 S와 야크치즈 S는 말랑한 SOFT 제품이에요. 벌집 구멍에 치약을 발라 주면 칫솔 없이도 치약이 이에 닿아요.", "facts": ["노령견 PICK 칠면조", "저알러지 SOFT", "S 12개입"], "how": ["딱딱하지 않지만 꼭 보호자가 보는 앞에서 주세요.", "아픈 아이는 수의사와 상담 후 주세요."], "buy": "honeycomb", "buyLabel": "허니콤츄 구매하기 (칠면조·야크치즈 S 선택)"}], "sets": [{"name": "슬로우 에이징 세트", "tag": "10살 이상", "items": ["multifit", "energyfit"], "desc": "기본 영양(멀티핏)에 노령견 항산화(에너지핏)까지. 나이 든 아이의 하루를 한 번에.", "buy": "setSlowAging"}, {"name": "카밍핏 + 멀티핏 세트", "tag": "예민한 아이", "items": ["calmfit", "multifit"], "desc": "안정 영양과 기본 영양을 함께. 불안한 아이의 매일을 챙겨요.", "buy": "setCalmMulti"}], "sticky": {"name": "멀티핏", "buy": "multifit"}}</script>
+<script src="./js/links.js?v=16"></script>
 <script src="./js/track.js?v=16"></script>
-<script src="./js/care.js?v=11"></script>
+<script src="./js/lineup-data.js?v=2"></script>
+<script src="./js/one-data.js?v=1"></script>
+<script src="./js/care.js?v=16"></script>
+<script src="./js/finder-multi.js?v=5"></script>
+<script src="./js/tiles.js?v=6"></script>
+<script src="./js/guide.js?v=3"></script>
 </body>
 </html>

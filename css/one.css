@@ -1,0 +1,58 @@
+/* 영양제 + 노령견 한 페이지 전용 */
+.age-sw { display: inline-flex; padding: 4px; border-radius: 999px; background: #F1ECE5; }
+.nav .age-sw { margin-left: auto; }
+.nav .age-sw + .store { margin-left: 0; }
+.age-sw button { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 999px; font-size: 15px; font-weight: 700; color: var(--ink-70); transition: background-color .2s, color .2s, transform .16s cubic-bezier(.23,1,.32,1); }
+.age-sw button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.age-sw button:active { transform: scale(.97); }
+.age-sw button:focus-visible, .hero-age button:focus-visible, .tp-to:focus-visible, .pg-more:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+.one .hero { transition: background-color .5s ease; }
+.one[data-age="senior"] .hero { --hero: #EEE8F6 !important; }
+.hero .hero-age { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: min(100%, 460px); }
+.hero-age button { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 76px; padding: 14px 18px 14px 20px; border-radius: 20px; background: #fff; color: var(--ink); transition: transform .16s cubic-bezier(.23,1,.32,1), background-color .2s, color .2s; }
+.hero-age button b { display: block; font-size: 19px; font-weight: 800; letter-spacing: -.02em; line-height: 1.3; }
+.hero-age button small { display: block; font-size: 14px; font-weight: 600; color: var(--ink-70); }
+.hero-age button svg { flex: none; width: 18px; height: 18px; }
+.hero-age button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.hero-age button[aria-pressed="true"] small { color: rgba(255,255,255,.76); }
+.hero-age button:active { transform: scale(.98); }
+
+.tp-to { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; min-height: 44px; margin-left: 6px; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+
+/* 나이에 맞는 것만 보이기 */
+.one[data-age="adult"] [data-for="senior"], .one[data-age="senior"] [data-for="adult"] { display: none !important; }
+.one[data-age="adult"] .pg-line.treat { display: none; }
+.one .chips.tiles label[hidden] { display: none; }
+
+/* 조합표: 고른 나이 한 칸만 */
+.one .pg-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); }
+.one[data-age="senior"] .pg-c[data-age="어덜트"], .one[data-age="adult"] .pg-c[data-age="시니어"]:not(.pg-all),
+.one[data-age="senior"] .pg-h > :nth-child(2):not(.pg-all), .one[data-age="adult"] .pg-h > :nth-child(3) { display: none; }
+.one .pg-c .pg-combo { flex-direction: row; gap: 8px; }
+.one .pg-c .pg-it { width: auto; }
+.pg-more { all: unset; box-sizing: border-box; cursor: pointer; display: none; width: 100%; min-height: 52px; margin-top: 16px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px var(--ink); text-align: center; font-weight: 700; font-size: 16px; }
+@media (max-width: 760px) {
+  .one .pg-row { grid-template-columns: minmax(0, 1fr); }
+  .one .pg-row > .pg-c { border-left: 0; grid-column: 1 / -1; }
+  .one .pg-c::before { display: none; }
+  .one .pg-c .pg-combo { flex-wrap: nowrap; align-items: stretch; gap: 6px; }
+  .one .pg-c .pg-it { flex: 1 1 0; gap: 8px; padding-right: 8px; }
+  .one .pg-c .pg-j { align-self: center; flex: none; }
+  .one .pg-c .pg-ph { width: 38px; height: 38px; }
+  /* 처음엔 세 줄만, 나머지는 눌러서 */
+  .one .pg-table.fold .pg-line.supp > .pg-row:not(.pg-h), .one .pg-table.fold .pg-line.gut, .one .pg-table.fold .pg-line.treat { display: none; }
+  .one .pg-table.fold .pg-anti { border-radius: 20px !important; }
+  .one .pg-table.fold + .pg-more { display: block; }
+
+  .one .chips.tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .one .chips.tiles span { min-height: 60px; padding: 10px 12px; font-size: 15px; gap: 8px; }
+  .one .nav .age-sw button { padding: 0 14px; font-size: 14px; }
+  .one .nav { height: 64px; }
+  /* 답하기 전 빈 결과 칸은 휴대폰에서 자리만 차지해 숨긴다 */
+  .one #result:has(#result-card[hidden]) { display: none; }
+  .one .chips:not(.tiles) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .one .chips:not(.tiles) span { width: 100%; box-sizing: border-box; justify-content: center; text-align: center; padding-left: 4px; padding-right: 4px; font-size: 14px; }
+}
+@media (max-width: 360px) { .hero-age button { padding: 12px 14px; } .hero-age button b { font-size: 17px; } }
+@media (prefers-reduced-motion: reduce) { .age-sw button, .hero-age button, .one .hero { transition: none; } }

@@ -1,4 +1,4 @@
-// 놀로 라인 라인 v2: 히어로 글자 등장, 제품 띠, 라인업(스크롤하면 옆으로), 자세히 보기, 세트, 구역 등장, 아래 고정 구매 바
+// 놀로 라인 v2: 히어로 글자 등장, 제품 띠, 라인업(스크롤하면 옆으로), 자세히 보기, 세트, 구역 등장, 아래 고정 구매 바
 // 페이지마다 <script type="application/json" id="care-data"> 에 products / sets 를 넣는다.
 (function () {
   const $ = (s, r = document) => r.querySelector(s);
@@ -53,7 +53,7 @@
     const wide = matchMedia('(min-width: 900px)');
     let dist = 0;
     function measure() {
-      const on = wide.matches && !reduce;
+      const on = wide.matches && !reduce && !gal.hasAttribute("data-nopin");
       gal.classList.toggle('pin', on);
       if (!on) { gal.style.removeProperty('--pin-h'); gt.style.removeProperty('--x'); return; }
       const pad = parseFloat(getComputedStyle(vp).paddingLeft);

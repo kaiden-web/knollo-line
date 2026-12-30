@@ -1,11 +1,11 @@
 /* 영양제 페이지 전용: 더 잘 읽히게 (글 크기·진하기), 그리고 설득 구역(왜 바이레프 · 후기) */
-body[data-page="supplements"] { --ink-80: rgba(31, 26, 23, .8); }
-body[data-page="supplements"] .sec .lead { font-size: clamp(17px, 1.3vw, 19px); line-height: 1.65; color: var(--ink-80); max-width: 46ch; }
-body[data-page="supplements"] .hero .lead { color: var(--ink-80); }
-body[data-page="supplements"] .sec h2 { line-height: 1.18; letter-spacing: -0.04em; text-wrap: balance; }
-body[data-page="supplements"] .note { font-size: 14px; }
-body[data-page="supplements"] .m-ghead span, body[data-page="supplements"] .m-tag { color: var(--ink-80); }
-body[data-page="supplements"] .m-item p { color: var(--ink-80); font-size: 15px; }
+body:is([data-page="supplements"], [data-page="senior"], [data-page="oral"]) { --ink-80: rgba(31, 26, 23, .8); }
+body:is([data-page="supplements"], [data-page="senior"], [data-page="oral"]) .sec .lead { font-size: clamp(17px, 1.3vw, 19px); line-height: 1.65; color: var(--ink-80); max-width: 46ch; }
+body:is([data-page="supplements"], [data-page="senior"], [data-page="oral"]) .hero .lead { color: var(--ink-80); }
+body:is([data-page="supplements"], [data-page="senior"], [data-page="oral"]) .sec h2 { line-height: 1.18; letter-spacing: -0.04em; text-wrap: balance; }
+body:is([data-page="supplements"], [data-page="senior"], [data-page="oral"]) .note { font-size: 14px; }
+body:is([data-page="supplements"], [data-page="senior"], [data-page="oral"]) .m-ghead span, body:is([data-page="supplements"], [data-page="senior"], [data-page="oral"]) .m-tag { color: var(--ink-80); }
+body:is([data-page="supplements"], [data-page="senior"], [data-page="oral"]) .m-item p { color: var(--ink-80); font-size: 15px; }
 
 /* 왜 바이레프: 수의사 사진 + 세 가지 약속 */
 .why { display: grid; gap: clamp(28px, 4vw, 64px); align-items: center; background: #fff; }
