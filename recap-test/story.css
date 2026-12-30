@@ -136,6 +136,7 @@
 .mind .who[src^=blob]{max-width:calc(var(--cw)*74)}
 /* 가장 많이 산 제품 */
 .care.bg .cap{min-height:calc(var(--ch)*13 + 58px)}.care.top .cap{flex-direction:column;align-items:flex-start;justify-content:end;gap:4px}.care.top .cap strong{order:-1;font-size:min(calc(var(--cw)*29),calc(var(--ch)*15));font-variant-numeric:tabular-nums}
-/* 플레이를 하나만 한 집 */
+/* 플레이를 한두 개 한 집 */
 .deck.one{margin-bottom:14px;align-items:center;justify-content:flex-end;gap:0;min-height:0}.deck.one p{position:relative;z-index:2;width:100%;font-size:26px;line-height:1.35;text-align:center;text-wrap:balance}.deck.one img{flex:0 1 auto;min-height:0;height:calc(var(--ch)*44);max-width:100%;object-fit:contain;object-position:50% 100%;margin-top:-10px;filter:drop-shadow(0 10px 12px rgba(34,28,21,.22));animation:nod 3.4s ease-in-out 1s infinite;transform-origin:50% 90%}
 .short .deck.one p{font-size:22px;padding:16px}.short .deck.one img{height:calc(var(--ch)*38)}
+.deck.one p+p{margin-top:12px}.deck.one p:has(+p),.deck.one p+p{font-size:21px;padding:18px 16px}.short .deck.one p:has(+p),.short .deck.one p+p{font-size:17px;padding:11px 14px}.short .deck.one p+p{margin-top:8px}
