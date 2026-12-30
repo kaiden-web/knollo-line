@@ -108,6 +108,16 @@
   });
   draw(false);
 
+  // ── 신제품 칸: 구매 링크가 생기면 저절로 구매 버튼과 새 제목으로 바뀐다 ──
+  const nw = [...document.querySelectorAll('[data-nw-buy]')];
+  nw.forEach(b => { const u = url(b.dataset.nwBuy); if (u) { b.href = u; b.hidden = false; } });
+  const nh = document.querySelector('[data-nw-after]');
+  if (nh && nw.length && nw.every(b => url(b.dataset.nwBuy))) nh.innerHTML = nh.dataset.nwAfter;
+  // 신제품을 보는 동안은 다른 제품의 아래 고정 구매 바를 숨긴다
+  const nsec = document.getElementById('new');
+  if (nsec && 'IntersectionObserver' in window) new IntersectionObserver(es => document.body.classList.toggle('at-new', es[0].isIntersecting), { rootMargin: '-35% 0px -35% 0px' }).observe(nsec);
+  document.querySelectorAll('[data-nw-c]').forEach(b => b.addEventListener('click', () => { const t = grid.querySelector(`.ct[data-c="${b.dataset.nwC}"]`); if (t) t.click(); }));
+
   // ── 나이 하나로 전체 바꾸기 ──
   if (AG) {
     const quiz = document.getElementById('quiz');
